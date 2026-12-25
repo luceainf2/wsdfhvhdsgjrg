@@ -1,0 +1,925 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #ffffff;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* 4 ПОЛНОЦЕННЫЕ СЦЕНЫ ФОНА */
+.scene-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    transition: all 0.9s ease;
+}
+
+body.theme-night .scene-bg {
+    background: radial-gradient(circle at 80% 18%, #1e3a8a 0%, #09152b 45%, #02060d 100%);
+}
+
+.stars-layer {
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(2px 2px at 40px 60px, #ffffff, transparent),
+        radial-gradient(2px 2px at 150px 180px, #fde047, transparent),
+        radial-gradient(1.5px 1.5px at 280px 90px, #ffffff, transparent),
+        radial-gradient(2.5px 2.5px at 420px 220px, #00f2fe, transparent),
+        radial-gradient(2px 2px at 600px 110px, #ffffff, transparent),
+        radial-gradient(1.5px 1.5px at 780px 260px, #fde047, transparent),
+        radial-gradient(2px 2px at 950px 80px, #ffffff, transparent);
+    background-size: 1000px 400px;
+    opacity: 0;
+    transition: opacity 0.8s;
+}
+
+.moon-glow {
+    position: absolute;
+    top: 65px;
+    right: 12%;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fef9c3, #fde047 60%, rgba(253, 224, 71, 0) 100%);
+    box-shadow: 0 0 60px rgba(253, 224, 71, 0.5);
+    opacity: 0;
+    transition: opacity 0.8s;
+}
+
+body.theme-night .stars-layer,
+body.theme-night .moon-glow {
+    opacity: 1;
+}
+
+body.theme-aurora .scene-bg {
+    background: linear-gradient(160deg, #04131c 0%, #0b332d 50%, #1d1136 100%);
+}
+
+.aurora-layer {
+    position: absolute;
+    top: -15%;
+    left: -10%;
+    width: 120%;
+    height: 75%;
+    background:
+        radial-gradient(ellipse at 30% 40%, rgba(16, 185, 129, 0.35), transparent 60%),
+        radial-gradient(ellipse at 70% 30%, rgba(0, 242, 254, 0.3), transparent 60%),
+        radial-gradient(ellipse at 50% 60%, rgba(168, 85, 247, 0.25), transparent 65%);
+    filter: blur(40px);
+    animation: auroraWave 10s ease-in-out infinite alternate;
+    opacity: 0;
+    transition: opacity 0.8s;
+}
+
+body.theme-aurora .aurora-layer,
+body.theme-aurora .stars-layer {
+    opacity: 1;
+}
+
+@keyframes auroraWave {
+    0% { transform: translateX(-6%) skewX(-4deg) scale(1); }
+    100% { transform: translateX(6%) skewX(4deg) scale(1.1); }
+}
+
+body.theme-frost .scene-bg {
+    background: radial-gradient(circle at center, #1e3a5f 0%, #0c1f3a 55%, #061021 100%);
+}
+
+.frost-layer {
+    position: absolute;
+    inset: 0;
+    background:
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 2px, transparent 2px, transparent 24px),
+        repeating-linear-gradient(-45deg, rgba(0,242,254,0.04) 0px, rgba(0,242,254,0.04) 2px, transparent 2px, transparent 24px);
+    box-shadow: inset 0 0 140px rgba(186, 230, 253, 0.35);
+    opacity: 0;
+    transition: opacity 0.8s;
+}
+
+body.theme-frost .frost-layer {
+    opacity: 1;
+}
+
+body.theme-sunset .scene-bg {
+    background: linear-gradient(180deg, #1e1b4b 0%, #4c1d95 38%, #9d174d 72%, #f59e0b 100%);
+}
+
+body.theme-sunset .stars-layer {
+    opacity: 0.6;
+}
+
+#snowCanvas, #fireworksCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+#snowCanvas { z-index: 1; }
+#fireworksCanvas { z-index: 18; }
+
+/* ПУШИСТАЯ ХВОЙНАЯ МИШУРА ПО КРАЯМ И СВЕРХУ ЭКРАНА */
+/* ОБЪЁМНАЯ 3D ХВОЙНАЯ МИШУРА-ГИРЛЯНДА */
+.pine-frame {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 22;
+}
+
+.pine-svg-top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 95px;
+    overflow: visible;
+}
+
+.pine-svg-side {
+    position: absolute;
+    top: 10px;
+    width: 95px;
+    height: 440px;
+    overflow: visible;
+}
+
+.side-left {
+    left: 0;
+    transform-origin: top left;
+    animation: swayBranchLeft 6s ease-in-out infinite alternate;
+}
+
+.side-right {
+    right: 0;
+    transform-origin: top right;
+    animation: swayBranchRight 6s ease-in-out infinite alternate;
+}
+
+@keyframes swayBranchLeft {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(2.5deg); }
+}
+
+@keyframes swayBranchRight {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(-2.5deg); }
+}
+
+@media (max-width: 768px) {
+    .pine-svg-side {
+        display: none;
+    }
+    .pine-svg-top {
+        height: 60px;
+    }
+}
+
+
+/* Гирлянда */
+.garland {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    padding: 8px 10px;
+    z-index: 25;
+    pointer-events: none;
+}
+
+.garland span {
+    width: 14px;
+    height: 20px;
+    border-radius: 50%;
+    background: #ff3b3b;
+    box-shadow: 0 0 15px #ff3b3b, 0 0 30px #ff3b3b;
+    animation: blink 1.4s infinite alternate;
+}
+
+.garland span:nth-child(2n) {
+    background: #ffd700;
+    box-shadow: 0 0 15px #ffd700, 0 0 30px #ffd700;
+    animation-delay: 0.35s;
+}
+
+.garland span:nth-child(3n) {
+    background: #00f2fe;
+    box-shadow: 0 0 15px #00f2fe, 0 0 30px #00f2fe;
+    animation-delay: 0.7s;
+}
+
+.garland span:nth-child(4n) {
+    background: #2ecc71;
+    box-shadow: 0 0 15px #2ecc71, 0 0 30px #2ecc71;
+    animation-delay: 1.05s;
+}
+
+.garland.off span {
+    background: #3a4556 !important;
+    box-shadow: none !important;
+    animation: none !important;
+}
+
+@keyframes blink {
+    0% { opacity: 0.35; transform: scale(0.9); }
+    100% { opacity: 1; transform: scale(1.15); }
+}
+
+/* ОБЪЁМНЫЙ 3D ДЕД МОРОЗ С ОЛЕНЯМИ */
+.santa-fly {
+    position: fixed;
+    top: 7%;
+    left: -560px;
+    width: 520px;
+    z-index: 16;
+    pointer-events: none;
+}
+
+.santa-fly.active {
+    animation: flyAcross 9.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
+}
+
+.santa-svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.reindeer {
+    transform-origin: center;
+    animation: gallopBack 0.5s ease-in-out infinite alternate;
+}
+
+.r-front {
+    animation: gallopFront 0.5s ease-in-out infinite alternate;
+    animation-delay: 0.22s;
+}
+
+@keyframes gallopBack {
+    0% { transform: translate(315px, 48px) rotate(-5deg); }
+    100% { transform: translate(315px, 41px) rotate(5deg); }
+}
+
+@keyframes gallopFront {
+    0% { transform: translate(408px, 40px) rotate(-5deg); }
+    100% { transform: translate(408px, 33px) rotate(5deg); }
+}
+
+.sparkle {
+    animation: twinkleSpark 0.7s infinite alternate;
+}
+.s2 { animation-delay: 0.25s; }
+.s3 { animation-delay: 0.5s; }
+
+@keyframes twinkleSpark {
+    0% { opacity: 0.25; transform: scale(0.75); }
+    100% { opacity: 1; transform: scale(1.35); }
+}
+
+@keyframes flyAcross {
+    0% {
+        left: -560px;
+        transform: translateY(15px) rotate(-5deg) scale(0.92);
+    }
+    25% {
+        transform: translateY(-28px) rotate(3deg) scale(1);
+    }
+    50% {
+        transform: translateY(14px) rotate(-3deg) scale(1.03);
+    }
+    75% {
+        transform: translateY(-22px) rotate(3deg) scale(1);
+    }
+    100% {
+        left: calc(100vw + 80px);
+        transform: translateY(-10px) rotate(-2deg) scale(0.95);
+    }
+}
+
+/* Подвесные шары по бокам */
+.hanging-ball {
+    position: fixed;
+    top: 15px;
+    z-index: 14;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform-origin: top center;
+    animation: swingBall 4s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+.hb-left { left: 42px; }
+.hb-right { right: 42px; animation-delay: 1.5s; }
+
+@keyframes swingBall {
+    0% { transform: rotate(-6deg); }
+    100% { transform: rotate(6deg); }
+}
+
+.string {
+    width: 2px;
+    height: 85px;
+    background: linear-gradient(to bottom, #ffd700, rgba(255, 215, 0, 0.3));
+}
+
+.bauble {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+}
+
+.red-bauble {
+    background: radial-gradient(circle at 30% 30%, #ff6b6b, #991b1b);
+    box-shadow: 0 0 25px rgba(239, 68, 68, 0.6);
+}
+
+.gold-bauble {
+    background: radial-gradient(circle at 30% 30%, #fde047, #b45309);
+    box-shadow: 0 0 25px rgba(251, 191, 36, 0.6);
+    color: #fff;
+}
+
+/* Зимний пейзаж снизу */
+.winter-landscape {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 110px;
+    pointer-events: none;
+    z-index: 2;
+    overflow: hidden;
+}
+
+.hill {
+    position: absolute;
+    bottom: -30px;
+    width: 120%;
+    height: 80px;
+    border-radius: 50% 50% 0 0;
+}
+
+.hill-back {
+    left: -10%;
+    background: linear-gradient(180deg, #1e3a5f 0%, #0f172a 100%);
+    opacity: 0.75;
+}
+
+.hill-front {
+    left: 0;
+    bottom: -40px;
+    background: linear-gradient(180deg, #cbd5e1 0%, #64748b 100%);
+    opacity: 0.25;
+}
+
+.house {
+    position: absolute;
+    bottom: 22px;
+    width: 34px;
+    height: 26px;
+    background: #1e293b;
+    border: 1px solid #475569;
+}
+
+.h1 { left: 8%; }
+.h2 { right: 9%; }
+
+.roof {
+    position: absolute;
+    top: -14px;
+    left: -4px;
+    width: 0;
+    height: 0;
+    border-left: 21px solid transparent;
+    border-right: 21px solid transparent;
+    border-bottom: 14px solid #e2e8f0;
+}
+
+.window {
+    width: 10px;
+    height: 10px;
+    background: #ffd700;
+    margin: 7px auto 0;
+    box-shadow: 0 0 10px #ffd700;
+}
+
+.pine {
+    position: absolute;
+    bottom: 20px;
+    width: 0;
+    height: 0;
+    border-left: 14px solid transparent;
+    border-right: 14px solid transparent;
+    border-bottom: 38px solid #064e3b;
+}
+
+.p1 { left: 12%; }
+.p2 { left: 14%; transform: scale(0.8); }
+.p3 { right: 13%; }
+
+/* Основной контейнер */
+.container {
+    position: relative;
+    z-index: 5;
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: 62px 38px 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+}
+
+.card {
+    position: relative;
+    background: rgba(15, 23, 42, 0.64);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    text-align: center;
+}
+
+.corner-decor {
+    position: absolute;
+    top: 18px;
+    font-size: 20px;
+    opacity: 0.7;
+}
+.tl { left: 22px; }
+.tr { right: 22px; }
+
+.badge {
+    display: inline-block;
+    background: rgba(255, 215, 0, 0.15);
+    border: 1px solid #ffd700;
+    color: #ffd700;
+    padding: 6px 18px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 14px;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+}
+
+.glow-title {
+    font-size: 46px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, #ffffff, #ffd700, #00f2fe, #ffffff);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shineText 4s linear infinite;
+    margin-bottom: 12px;
+}
+
+@keyframes shineText {
+    to { background-position: 200% center; }
+}
+
+.subtitle {
+    color: #cbd5e1;
+    font-size: 17px;
+    max-width: 650px;
+    margin: 0 auto 26px;
+    line-height: 1.5;
+}
+
+/* Таймер */
+.timer-wrapper {
+    background: rgba(0, 0, 0, 0.38);
+    border: 1px solid rgba(255, 215, 0, 0.35);
+    border-radius: 20px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.timer-title {
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: #ffd700;
+    margin-bottom: 16px;
+    font-weight: bold;
+}
+
+.timer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.time-box {
+    background: linear-gradient(180deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.03) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 16px;
+    padding: 18px 10px;
+    box-shadow: 0 0 20px rgba(0, 242, 254, 0.15);
+    transition: transform 0.3s;
+}
+
+.time-box:hover {
+    transform: translateY(-5px);
+    border-color: #00f2fe;
+}
+
+.accent-box {
+    border-color: rgba(255, 215, 0, 0.65);
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.25);
+}
+
+.time-num {
+    font-size: 44px;
+    font-weight: 900;
+    color: #ffffff;
+    text-shadow: 0 0 15px rgba(0, 242, 254, 0.8);
+}
+
+.accent-box .time-num {
+    color: #ffd700;
+    text-shadow: 0 0 15px rgba(255, 215, 0, 0.8);
+}
+
+.time-label {
+    font-size: 12px;
+    color: #94a3b8;
+    margin-top: 5px;
+    letter-spacing: 1px;
+}
+
+.controls, .tree-btns {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.btn {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    background: rgba(255, 255, 255, 0.22);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 242, 254, 0.3);
+}
+
+.gold-btn {
+    background: linear-gradient(90deg, #f59e0b, #fbbf24);
+    color: #0f172a;
+    border: none;
+}
+
+.gold-btn:hover {
+    background: linear-gradient(90deg, #fbbf24, #fde047);
+    box-shadow: 0 5px 20px rgba(251, 191, 36, 0.5);
+}
+
+.two-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+h2 {
+    font-size: 23px;
+    margin-bottom: 6px;
+}
+
+.small-text {
+    color: #94a3b8;
+    font-size: 14px;
+    margin-bottom: 14px;
+}
+
+/* КРУГЛАЯ 3D ЁЛКА НА CANVAS */
+.tree-canvas-wrap {
+    width: 280px;
+    height: 280px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.08) 0%, transparent 70%);
+    cursor: grab;
+}
+
+.tree-canvas-wrap:active {
+    cursor: grabbing;
+}
+
+#tree3dCanvas {
+    display: block;
+    margin: 0 auto;
+}
+
+/* Чек-лист */
+.checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    text-align: left;
+    margin-bottom: 16px;
+}
+
+.check-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(0, 0, 0, 0.28);
+    padding: 12px 15px;
+    border-radius: 12px;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: 0.3s;
+}
+
+.check-item:hover { border-color: #00f2fe; }
+.check-item input { width: 18px; height: 18px; accent-color: #ffd700; cursor: pointer; }
+.check-item input:checked + span { text-decoration: line-through; color: #94a3b8; }
+.progress-text { font-weight: bold; color: #ffd700; font-size: 15px; }
+
+/* Подарки */
+.gifts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.gift-3d-wrapper {
+    height: 200px;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.gift-3d-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+    transform-style: preserve-3d;
+}
+
+.gift-3d-inner.flipped { transform: rotateY(180deg); }
+
+.gift-front, .gift-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 18px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.gift-front {
+    background: rgba(0, 0, 0, 0.38);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    transition: 0.3s;
+}
+
+.gift-3d-wrapper:hover .gift-front {
+    border-color: #ffd700;
+    box-shadow: 0 10px 25px rgba(255, 215, 0, 0.25);
+}
+
+.gift-back {
+    background: linear-gradient(145deg, rgba(255, 215, 0, 0.25), rgba(0, 242, 254, 0.18));
+    border: 1px solid #ffd700;
+    transform: rotateY(180deg);
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.3);
+}
+
+.gift-emoji { font-size: 48px; }
+.gift-label { font-weight: 900; color: #ffd700; letter-spacing: 1px; }
+.gift-hint { font-size: 13px; color: #94a3b8; }
+.gift-wish { font-size: 15px; font-weight: bold; color: #ffffff; line-height: 1.4; }
+
+/* ИГРОВОЙ ЦЕНТР (4 ИГРЫ) */
+.game-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.tab-btn {
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #cbd5e1;
+    padding: 12px 10px;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.tab-btn:hover {
+    border-color: #00f2fe;
+    color: #fff;
+}
+
+.tab-btn.active {
+    background: linear-gradient(90deg, #f59e0b, #fbbf24);
+    color: #0f172a;
+    border-color: #ffd700;
+    box-shadow: 0 0 18px rgba(251, 191, 36, 0.4);
+}
+
+.game-panel {
+    display: none;
+    background: rgba(0, 0, 0, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 18px;
+    padding: 22px;
+}
+
+.game-panel.active { display: block; }
+
+.game-hud {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.hud-box {
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid rgba(255, 215, 0, 0.35);
+    padding: 8px 16px;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.hud-box span {
+    color: #ffd700;
+    font-size: 17px;
+}
+
+.game-desc {
+    color: #cbd5e1;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.game-area {
+    position: relative;
+    max-width: 700px;
+    margin: 0 auto;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 2px solid rgba(0, 242, 254, 0.4);
+    background: linear-gradient(180deg, #061224 0%, #0d2544 100%);
+}
+
+.game-area.shake {
+    animation: shakeBox 0.3s;
+    border-color: #ef4444;
+}
+
+@keyframes shakeBox {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+}
+
+#game1Canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    cursor: none;
+}
+
+.game-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(4, 10, 22, 0.84);
+    backdrop-filter: blur(6px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 20px;
+}
+
+.game-overlay.hidden { display
+: none; }
+.overlay-title { font-size: 26px; font-weight: 900; color: #ffd700; }
+.overlay-sub { font-size: 15px; color: #cbd5e1; margin-bottom: 6px; }
+/* Игра 2: Снежный тир */
+.whack-grid {
+max-width: 420px;
+margin: 0 auto;
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 12px;
+}
+.hole {
+height: 95px;
+background: radial-gradient(circle, #1e3a5f 0%, #091322 100%);
+border: 2px solid rgba(0, 242, 254, 0.35);
+border-radius: 16px;
+display: flex;
+justify-content: center;
+align-items: center;
+font-size: 44px;
+cursor: pointer;
+user-select: none;
+transition: transform 0.15s, border-color 0.2s;
+}
+.hole:hover {
+border-color: #ffd700;
+transform: scale(1.04);
+}
+.hole:active { transform: scale(0.95); }
+/* Игра 3: Мемори */
+.memory-grid {
+max-width: 520px;
+margin: 0 auto;
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 12px;
+}
+.mem-card {
+height: 85px;
+background: linear-gradient(135deg, #1e293b, #0f172a);
+border: 2px solid rgba(255, 215, 0, 0.4);
+border-radius: 14px;
+display: flex;
+justify-content: center;
+align-items: center;
+font-size: 36px;
+cursor: pointer;
+user-select: none;
+transition: 0.3s;
+}
+.mem-card:hover { border-color: #00f2fe; }
+.mem-card.open, .mem-card.matched {
+background: rgba(255, 215, 0, 0.2);
+border-color: #ffd700;
+transform: scale(1.03);
+}
+/* Игра 4: Кликер */
+.clicker-box { padding: 20px 0; }
+.magic-orb {
+width: 140px;
+height: 140px;
+border-radius: 50%;
+font-size: 68px;
+border: 4px solid #ffd700;
+background: radial-gradient(circle at 30% 30%, #38bdf8, #1d4ed8, #1e1b4b);
+box-shadow: 0 0 35px rgba(56, 189, 248, 0.7);
+cursor: pointer;
+transition: transform 0.08s;
+}
+.magic-orb:active {
+transform: scale(0.88);
+box-shadow: 0 0 55px #ffd700;
+}
+@media (max-width: 768px) {
+.hanging-ball { display: none; }
+.pine-left, .pine-right { width: 16px; }
+.pine-top { height: 32px; }
+.container { padding: 52px 22px 50px; }
+.glow-title { font-size: 32px; }
+.timer-grid { grid-template-columns: repeat(2, 1fr); }
+.two-cols { grid-template-columns: 1fr; }
+.gifts-grid { grid-template-columns: 1fr; }
+.game-tabs { grid-template-columns: repeat(2, 1fr); }
+.time-num { font-size: 34px; }
+}
