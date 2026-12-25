@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Новым 2027 Годом!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-night">
+
+    <!-- Полноценные фоновые сцены -->
+    <div class="scene-bg" id="sceneBg">
+        <div class="stars-layer"></div>
+        <div class="moon-glow"></div>
+        <div class="aurora-layer"></div>
+        <div class="frost-layer"></div>
+    </div>
+
+    <canvas id="snowCanvas"></canvas>
+    <canvas id="fireworksCanvas"></canvas>
+
+    <!-- Еловая хвойная мишура по краям и сверху экрана -->
+        <!-- Объёмная 3D хвойная гирлянда-мишура (волнами сверху и пушистыми ветками по углам) -->
+    <div class="pine-frame">
+        <svg class="pine-svg-top" viewBox="0 0 1440 130" preserveAspectRatio="none" xmlns="http://w3.org">
+            <defs>
+                <filter id="pineShadow" x="-10%" y="-10%" width="120%" height="140%">
+                    <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#020617" flood-opacity="0.75"/>
+                </filter>
+                <radialGradient id="pineGradDark" cx="50%" cy="30%" r="70%">
+                    <stop offset="0%" stop-color="#15803d"/>
+                    <stop offset="60%" stop-color="#065f46"/>
+                    <stop offset="100%" stop-color="#022c22"/>
+                </radialGradient>
+                <radialGradient id="pineGradLight" cx="50%" cy="20%" r="70%">
+                    <stop offset="0%" stop-color="#4ade80"/>
+                    <stop offset="55%" stop-color="#16a34a"/>
+                    <stop offset="100%" stop-color="#064e3b"/>
+                </radialGradient>
+                <radialGradient id="orbRed3D" cx="32%" cy="28%" r="70%">
+                    <stop offset="0%" stop-color="#fca5a5"/>
+                    <stop offset="35%" stop-color="#ef4444"/>
+                    <stop offset="85%" stop-color="#991b1b"/>
+                    <stop offset="100%" stop-color="#450a0a"/>
+                </radialGradient>
+                <radialGradient id="orbGold3D" cx="32%" cy="28%" r="70%">
+                    <stop offset="0%" stop-color="#fef9c3"/>
+                    <stop offset="35%" stop-color="#facc15"/>
+                    <stop offset="85%" stop-color="#b45309"/>
+                    <stop offset="100%" stop-color="#451a03"/>
+                </radialGradient>
+                <linearGradient id="ribbonGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#fef08a"/>
+                    <stop offset="50%" stop-color="#eab308"/>
+                    <stop offset="100%" stop-color="#a16207"/>
+                </linearGradient>
+            </defs>
+
+            <g filter="url(#pineShadow)">
+                <!-- Задний тёмный пушистый слой хвои (4 мягкие волны-арки) -->
+                <path d="M -20 0 Q 180 72 360 14 Q 540 72 720 14 Q 900 72 1080 14 Q 1260 72 1460 0 L 1460 -10 L -20 -10 Z"
+                      fill="url(#pineGradDark)" stroke="#022c22" stroke-width="6" stroke-dasharray="4 6"/>
+                
+                <!-- Передний светлый объёмный слой пушистых иголок -->
+                <path d="M -20 -4 Q 180 56 360 6 Q 540 56 720 6 Q 900 56 1080 6 Q 1260 56 1460 -4 L 1460 -10 L -20 -10 Z"
+                      fill="url(#pineGradLight)" stroke="#22c55e" stroke-width="5" stroke-dasharray="3 7"/>
+
+                <!-- Золотая обвивающая лента по волнам -->
+                <path d="M 0 12 Q 180 64 360 12 Q 540 64 720 12 Q 900 64 1080 12 Q 1260 64 1440 12"
+                      fill="none" stroke="url(#ribbonGold)" stroke-width="3.5" stroke-dasharray="14 8" opacity="0.9"/>
+
+                <!-- Объёмные 3D-шары и ягоды на арках -->
+                <circle cx="180" cy="48" r="14" fill="url(#orbRed3D)"/>
+                <circle cx="176" cy="43" r="3.5" fill="#ffffff" opacity="0.7"/>
+
+                <circle cx="540" cy="48" r="14" fill="url(#orbGold3D)"/>
+                <circle cx="536" cy="43" r="3.5" fill="#ffffff" opacity="0.8"/>
+
+                <circle cx="900" cy="48" r="14" fill="url(#orbRed3D)"/>
+                <circle cx="896" cy="43" r="3.5" fill="#ffffff" opacity="0.7"/>
+
+                <circle cx="1260" cy="48" r="14" fill="url(#orbGold3D)"/>
+                <circle cx="1256" cy="43" r="3.5" fill="#ffffff" opacity="0.8"/>
+
+                <!-- Мелкие красные ягоды и золотые бусины -->
+                <circle cx="95" cy="30" r="6" fill="url(#orbRed3D)"/>
+                <circle cx="265" cy="30" r="6" fill="url(#orbGold3D)"/>
+                <circle cx="450" cy="30" r="6" fill="url(#orbRed3D)"/>
+                <circle cx="630" cy="30" r="6" fill="url(#orbGold3D)"/>
+                <circle cx="810" cy="30" r="6" fill="url(#orbRed3D)"/>
+                <circle cx="990" cy="30" r="6" fill="url(#orbGold3D)"/>
+                <circle cx="1170" cy="30" r="6" fill="url(#orbRed3D)"/>
+                <circle cx="1350" cy="30" r="6" fill="url(#orbGold3D)"/>
+
+                <!-- Пышные золотые 3D-банты на стыках волн -->
+                <g transform="translate(360, 18)">
+                    <path d="M 0 0 C -22 -16, -28 14, 0 4 C 28 14, 22 -16, 0 0 Z" fill="url(#ribbonGold)"/>
+                    <path d="M -4 4 L -14 26 L -4 20 Z M 4 4 L 14 26 L 4 20 Z" fill="#d97706"/>
+                    <circle cx="0" cy="2" r="5" fill="#fef08a"/>
+                </g>
+
+                <g transform="translate(720, 18)">
+                    <path d="M 0 0 C -22 -16, -28 14, 0 4 C 28 14, 22 -16, 0 0 Z" fill="url(#ribbonGold)"/>
+                    <path d="M -4 4 L -14 26 L -4 20 Z M 4 4 L 14 26 L 4 20 Z" fill="#d97706"/>
+                    <circle cx="0" cy="2" r="5" fill="#fef08a"/>
+                </g>
+
+                <g transform="translate(1080, 18)">
+                    <path d="M 0 0 C -22 -16, -28 14, 0 4 C 28 14, 22 -16, 0 0 Z" fill="url(#ribbonGold)"/>
+                    <path d="M -4 4 L -14 26 L -4 20 Z M 4 4 L 14 26 L 4 20 Z" fill="#d97706"/>
+                    <circle cx="0" cy="2" r="5" fill="#fef08a"/>
+                </g>
+            </g>
+        </svg>
+
+        <!-- Свисающие пушистые 3D-ветки по бокам (не сплошные, а изящные гроздья) -->
+        <svg class="pine-svg-side side-left" viewBox="0 0 110 460" xmlns="http://w3.org">
+            <g filter="url(#pineShadow)">
+                <path d="M 0 0 Q 65 80 18 165 Q 55 245 10 330 Q 38 390 0 440 Z" fill="url(#pineGradDark)" stroke="#064e3b" stroke-width="5" stroke-dasharray="4 6"/>
+                <path d="M 0 0 Q 48 75 12 155 Q 40 230 6 310 Q 25 370 0 410 Z" fill="url(#pineGradLight)" stroke="#22c55e" stroke-width="4" stroke-dasharray="3 7"/>
+                <circle cx="34" cy="95" r="12" fill="url(#orbGold3D)"/>
+                <circle cx="30" cy="91" r="3" fill="#fff" opacity="0.8"/>
+                <circle cx="28" cy="225" r="13" fill="url(#orbRed3D)"/>
+                <circle cx="24" cy="221" r="3" fill="#fff" opacity="0.7"/>
+                <circle cx="18" cy="345" r="10" fill="url(#orbGold3D)"/>
+            </g>
+        </svg>
+
+        <svg class="pine-svg-side side-right" viewBox="0 0 110 460" xmlns="http://w3.org">
+            <g filter="url(#pineShadow)">
+                <path d="M 110 0 Q 45 80 92 165 Q 55 245 100 330 Q 72 390 110 440 Z" fill="url(#pineGradDark)" stroke="#064e3b" stroke-width="5" stroke-dasharray="4 6"/>
+                <path d="M 110 0 Q 62 75 98 155 Q 70 230 104 310 Q 85 370 110 410 Z" fill="url(#pineGradLight)" stroke="#22c55e" stroke-width="4" stroke-dasharray="3 7"/>
+                <circle cx="76" cy="95" r="12" fill="url(#orbRed3D)"/>
+                <circle cx="72" cy="91" r="3" fill="#fff" opacity="0.7"/>
+                <circle cx="82" cy="225" r="13" fill="url(#orbGold3D)"/>
+                <circle cx="78" cy="221" r="3" fill="#fff" opacity="0.8"/>
+                <circle cx="92" cy="345" r="10" fill="url(#orbRed3D)"/>
+            </g>
+        </svg>
+    </div>
+
+
+    <!-- Верхняя гирлянда поверх мишуры -->
+    <div class="garland" id="garland">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <!-- Объёмный векторный Дед Мороз в упряжке -->
+    <div class="santa-fly" id="santaFly">
+        <svg class="santa-svg" viewBox="0 0 540 190" xmlns="http://w3.org">
+            <defs>
+                <filter id="soft3d" x="-20%" y="-20%" width="140%" height="140%">
+                    <feDropShadow dx="0" dy="8" stdDeviation="5" flood-color="#020617" flood-opacity="0.65"/>
+                </filter>
+                <filter id="glowGold" x="-50%" y="-50%" width="200%" height="200%">
+                    <feGaussianBlur stdDeviation="4" result="blur"/>
+                    <feMerge>
+                        <feMergeNode in="blur"/>
+                        <feMergeNode in="SourceGraphic"/>
+                    </feMerge>
+                </filter>
+
+                <radialGradient id="sleigh3D" cx="40%" cy="25%" r="75%">
+                    <stop offset="0%" stop-color="#ff7b7b"/>
+                    <stop offset="45%" stop-color="#dc2626"/>
+                    <stop offset="85%" stop-color="#7f1d1d"/>
+                    <stop offset="100%" stop-color="#450a0a"/>
+                </radialGradient>
+
+                <linearGradient id="gold3D" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#fef9c3"/>
+                    <stop offset="30%" stop-color="#facc15"/>
+                    <stop offset="70%" stop-color="#d97706"/>
+                    <stop offset="100%" stop-color="#78350f"/>
+                </linearGradient>
+
+                <radialGradient id="fur3D" cx="40%" cy="30%" r="70%">
+                    <stop offset="0%" stop-color="#ffffff"/>
+                    <stop offset="70%" stop-color="#e2e8f0"/>
+                    <stop offset="100%" stop-color="#94a3b8"/>
+                </radialGradient>
+
+                <radialGradient id="skin3D" cx="35%" cy="30%" r="70%">
+                    <stop offset="0%" stop-color="#ffedd5"/>
+                    <stop offset="65%" stop-color="#fdba74"/>
+                    <stop offset="100%" stop-color="#c2410c"/>
+                </radialGradient>
+
+                <radialGradient id="deer3D" cx="35%" cy="25%" r="75%">
+                    <stop offset="0%" stop-color="#f59e0b"/>
+                    <stop offset="45%" stop-color="#b45309"/>
+                    <stop offset="85%" stop-color="#78350f"/>
+                    <stop offset="100%" stop-color="#3b1704"/>
+                </radialGradient>
+
+                <radialGradient id="noseGlow" cx="35%" cy="35%" r="65%">
+                    <stop offset="0%" stop-color="#ffffff"/>
+                    <stop offset="30%" stop-color="#ff4d4d"/>
+                    <stop offset="100%" stop-color="#991b1b"/>
+                </radialGradient>
+            </defs>
+
+            <!-- Магический шлейф из звёзд и искр -->
+            <g filter="url(#glowGold)">
+                <path d="M 10 138 Q 85 120 155 142" stroke="url(#gold3D)" stroke-width="4" fill="none" stroke-dasharray="12 8" opacity="0.8"/>
+                <path d="M 30 152 Q 95 140 150 152" stroke="#00f2fe" stroke-width="2.5" fill="none" stroke-dasharray="6 10" opacity="0.7"/>
+                <polygon points="45,122 48,129 55,130 49,134 51,141 45,137 39,141 41,134 35,130 42,129" fill="#fde047" class="sparkle s1"/>
+                <polygon points="85,148 87,153 93,154 88,157 90,162 85,159 80,162 82,157 77,154 83,153" fill="#00f2fe" class="sparkle s2"/>
+                <polygon points="115,126 118,132 124,133 119,137 121,143 115,139 109,143 111,137 106,133 112,132" fill="#ffffff" class="sparkle s3"/>
+                <circle cx="25" cy="144" r="3" fill="#ffd700" class="sparkle s2"/>
+                <circle cx="68" cy="130" r="2.5" fill="#ffffff" class="sparkle s1"/>
+            </g>
+
+            <!-- Объёмная упряжка с тенью -->
+            <g filter="url(#soft3d)">
+                <path d="M 225 95 Q 305 112 375 94" stroke="#b45309" stroke-width="2" fill="none"/>
+                <path d="M 225 95 Q 355 118 465 88" stroke="#b45309" stroke-width="2" fill="none"/>
+
+                <ellipse cx="152" cy="96" rx="28" ry="32" fill="url(#sleigh3D)"/>
+                <g transform="translate(136, 56) rotate(-18)">
+                    <rect width="18" height="20" rx="3" fill="#10b981"/>
+                    <rect x="7" width="4" height="20" fill="#fde047"/>
+                    <rect y="8" width="18" height="4" fill="#fde047"/>
+                </g>
+                <g transform="translate(156, 58) rotate(14)">
+                    <rect width="18" height="18" rx="3" fill="#0ea5e9"/>
+                    <rect x="7" width="4" height="18" fill="#ffffff"/>
+                    <rect y="7" width="18" height="4" fill="#ffffff"/>
+                </g>
+
+                <ellipse cx="195" cy="98" rx="25" ry="26" fill="url(#sleigh3D)"/>
+                <path d="M 172 102 Q 195 108 218 102" stroke="#1e293b" stroke-width="6" fill="none"/>
+                <rect x="194" y="98" width="10" height="9" rx="2" fill="none" stroke="url(#gold3D)" stroke-width="2.5"/>
+                <path d="M 192 86 Q 210 92 224 94" stroke="url(#sleigh3D)" stroke-width="11" stroke-linecap="round" fill="none"/>
+                <circle cx="225" cy="94" r="6" fill="url(#fur3D)"/>
+
+                <circle cx="198" cy="68" r="14" fill="url(#skin3D)"/>
+                <circle cx="203" cy="71" r="3.5" fill="#fb7185" opacity="0.55"/>
+                <circle cx="204" cy="65" r="2" fill="#0f172a"/>
+                <circle cx="204.7" cy="64.3" r="0.7" fill="#ffffff"/>
+                <circle cx="211" cy="68" r="3.2" fill="#f87171"/>
+
+                <path d="M 186 70 C 184 92, 202 98, 212 90 C 218 85, 216 74, 210 71 Q 198 76 186 70 Z" fill="url(#fur3D)"/>
+                <path d="M 197 71 Q 206 68 214 73 Q 206 76 197 71 Z" fill="#ffffff"/>
+
+                <path d="M 183 60 Q 195 34 168 46 Q 176 56 183 60 Z" fill="url(#sleigh3D)"/>
+                <rect x="182" y="55" width="31" height="8" rx="4" fill="url(#fur3D)"/>
+                <circle cx="166" cy="46" r="6" fill="url(#fur3D)"/>
+
+                <path d="M 124 92 C 124 132, 148 140, 182 140 L 236 140 C 254 140, 262 120, 250 105 C 238 105, 230 116, 214 116 L 164 116 C 148 116, 142 92, 124 92 Z" fill="url(#sleigh3D)"/>
+                <path d="M 134 102 C 140 120, 152 124, 175 124 L 228 124" stroke="rgba(255,255,255,0.35)" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <path d="M 124 92 C 142 92, 148 116, 164 116 L 214 116 C 230 116, 238 105, 250 105" stroke="url(#gold3D)" stroke-width="5" fill="none" stroke-linecap="round"/>
+                <path d="M 116 154 L 254 154 C 272 154, 280 138, 270 128" stroke="url(#gold3D)" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+                <line x1="154" y1="140" x2="154" y2="154" stroke="url(#gold3D)" stroke-width="5"/>
+                <line x1="214" y1="140" x2="214" y2="154" stroke="url(#gold3D)" stroke-width="5"/>
+
+                <path d="M 225 94 Q 300 116 368 92" stroke="url(#gold3D)" stroke-width="2.5" fill="none"/>
+                <path d="M 225 94 Q 350 122 458 86" stroke="url(#gold3D)" stroke-width="2.5" fill="none"/>
+
+                <g class="reindeer r-back">
+                    <path d="M 20 62 L 6 84" stroke="#451a03" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M 54 62 L 70 82" stroke="#451a03" stroke-width="5" stroke-linecap="round"/>
+                    <ellipse cx="6" cy="52" rx="5" ry="3.5" fill="#fef3c7"/>
+                    <ellipse cx="38" cy="54" rx="28" ry="15" fill="url(#deer3D)"/>
+                    <path d="M 52 48 L 65 22 L 78 27 L 64 56 Z" fill="url(#deer3D)"/>
+                    <path d="M 22 64 L 12 88" stroke="url(#deer3D)" stroke-width="5.5" stroke-linecap="round"/>
+                    <path d="M 56 64 L 68 86" stroke="url(#deer3D)" stroke-width="5.5" stroke-linecap="round"/>
+                    <ellipse cx="75" cy="22" rx="13" ry="8.5" fill="url(#deer3D)"/>
+                    <ellipse cx="63" cy="16" rx="5" ry="2.5" fill="#92400e" transform="rotate(-30 63 16)"/>
+                    <circle cx="77" cy="20" r="2" fill="#0f172a"/>
+                    <circle cx="88" cy="22" r="4.2" fill="url(#noseGlow)" filter="url(#glowGold)"/>
+                    <path d="M 69 14 L 63 -2 M 66 6 L 73 1 M 73 14 L 78 0" stroke="#fde68a" stroke-width="2.6" stroke-linecap="round"/>
+                    <line x1="55" y1="38" x2="68" y2="44" stroke="#dc2626" stroke-width="5"/>
+                    <circle cx="66" cy="45" r="4" fill="url(#gold3D)"/>
+                </g>
+
+                <g class="reindeer r-front">
+                    <path d="M 20 62 L 6 84" stroke="#451a03" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M 54 62 L 70 82" stroke="#451a03" stroke-width="5" stroke-linecap="round"/>
+                    <ellipse cx="6" cy="52" rx="5" ry="3.5" fill="#fef3c7"/>
+                    <ellipse cx="38" cy="54" rx="28" ry="15" fill="url(#deer3D)"/>
+                    <path d="M 52 48 L 65 22 L 78 27 L 64 56 Z" fill="url(#deer3D)"/>
+                    <path d="M 22 64 L 12 88" stroke="url(#deer3D)" stroke-width="5.5" stroke-linecap="round"/>
+                    <path d="M 56 64 L 68 86" stroke="url(#deer3D)" stroke-width="5.5" stroke-linecap="round"/>
+                    <ellipse cx="75" cy="22" rx="13" ry="8.5" fill="url(#deer3D)"/>
+                    <ellipse cx="63" cy="16" rx="5" ry="2.5" fill="#92400e" transform="rotate(-30 63 16)"/>
+                    <circle cx="77" cy="20" r="2" fill="#0f172a"/>
+                    <circle cx="88" cy="22" r="5" fill="url(#noseGlow)" filter="url(#glowGold)"/>
+                    <path d="M 69 14 L 63 -2 M 66 6 L 73 1 M 73 14 L 78 0" stroke="#fde68a" stroke-width="2.6" stroke-linecap="round"/>
+                    <line x1="55" y1="38" x2="68" y2="44" stroke="#dc2626" stroke-width="5"/>
+                    <circle cx="66" cy="45" r="4" fill="url(#gold3D)"/>
+                </g>
+            </g>
+        </svg>
+    </div>
+
+    <!-- Подвесные шары -->
+    <div class="hanging-ball hb-left">
+        <div class="string"></div>
+        <div class="bauble red-bauble">❄️</div>
+    </div>
+    <div class="hanging-ball hb-right">
+        <div class="string"></div>
+        <div class="bauble gold-bauble">★</div>
+    </div>
+
+    <!-- Зимний пейзаж снизу -->
+    <div class="winter-landscape">
+        <div class="hill hill-back"></div>
+        <div class="hill hill-front"></div>
+        <div class="house h1"><div class="roof"></div><div class="window"></div></div>
+        <div class="house h2"><div class="roof"></div><div class="window"></div></div>
+        <div class="pine p1"></div>
+        <div class="pine p2"></div>
+        <div class="pine p3"></div>
+    </div>
+
+    <div class="container">
+        <header class="card hero">
+            <div class="corner-decor tl">✨</div>
+            <div class="corner-decor tr">✨</div>
+            <div class="badge">🎄 ВОЛШЕБНЫЙ НОВОГОДНИЙ ПОРТАЛ 2027</div>
+            <h1 class="glow-title">С НОВЫМ 2027 ГОДОМ!</h1>
+            <p class="subtitle">Пусть этот год принесёт яркие победы, крутые проекты, верных друзей и исполнение самых смелых желаний!</p>
+
+            <div class="timer-wrapper">
+                <div class="timer-title">⏳ ДО НАСТУПЛЕНИЯ 2027 ГОДА ОСТАЛОСЬ:</div>
+                <div class="timer-grid">
+                    <div class="time-box">
+                        <div class="time-num" id="days">00</div>
+                        <div class="time-label">ДНЕЙ</div>
+                    </div>
+                    <div class="time-box">
+                        <div class="time-num" id="hours">00</div>
+                        <div class="time-label">ЧАСОВ</div>
+                    </div>
+                    <div class="time-box">
+                        <div class="time-num" id="minutes">00</div>
+                        <div class="time-label">МИНУТ</div>
+                    </div>
+                    <div class="time-box accent-box">
+                        <div class="time-num" id="seconds">00</div>
+                        <div class="time-label">СЕКУНД</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button class="btn" id="btnGarland">💡 Гирлянда: Вкл</button>
+                <button class="btn" id="btnSnow">❄️ Снег: Обычный</button>
+                <button class="btn" id="btnTheme">🌌 Сцена: Звёздная ночь</button>
+                <button class="btn" id="btnSanta">🦌 Вызвать Санту</button>
+                <button class="btn" id="btnMusic">🔔 Мелодия</button>
+                <button class="btn gold-btn" id="btnFirework">🎆 Салют!</button>
+            </div>
+        </header>
+
+        <!-- Новогодняя Ёлка и Чек-лист -->
+        <div class="two-cols">
+            <section class="card tree-section">
+                <h2>🎄 НОВОГОДНЯЯ ЁЛКА</h2>
+                <p class="small-text">Объёмная спиральная модель (потяни мышкой, чтобы покрутить)</p>
+
+                <div class="tree-canvas-wrap">
+                    <canvas id="tree3dCanvas" width="280" height="280"></canvas>
+                </div>
+
+                <div class="tree-btns">
+                    <button class="btn gold-btn" id="btnTreeLight">✨ Огни: Вкл</button>
+                    <button class="btn" id="btnTreeSpin">🔄 Автоповорот</button>
+                </div>
+            </section>
+
+            <section class="card checklist-section">
+                <h2>📝 ЧЕК-ЛИСТ К ПРАЗДНИКУ</h2>
+                <p class="small-text">Отмечай выполненные дела до боя курантов</p>
+                <div class="checklist" id="checklist">
+                    <label class="check-item">
+                        <input type="checkbox" checked>
+                        <span>🍊Купить мандарины и сладости</span>
+                    </label>
+                    <label class="check-item">
+                        <input type="checkbox">
+                        <span>✨Загадать главное желание на 2027 год</span>
+                    </label>
+                    <label class="check-item">
+                        <input type="checkbox">
+                        <span>🎆Увидеть пролетающего Деда Мороза</span>
+                    </label>
+                    <label class="check-item">
+                        <input type="checkbox">
+                        <span>🎮Пройти все 4 новогодние мини-игры</span>
+                    </label>
+                    <label class="check-item">
+                        <input type="checkbox">
+                        <span>🎫Сдать практическую работу на 5!</span>
+                    </label>
+                </div>
+                <div class="progress-text" id="progressText">Выполнено: 1 из 5</div>
+            </section>
+        </div>
+
+        <!-- Подарки с рандомными предсказаниями -->
+        <section class="card gifts-section">
+            <h2>🎁 ПОДАРКИ С ПРЕДСКАЗАНИЯМИ</h2>
+            <p class="small-text">Нажми на любую коробку, чтобы получить случайный подарок и предсказание (нажми снова, чтобы испытать удачу ещё раз)</p>
+
+            <div class="gifts-grid">
+                <div class="gift-3d-wrapper" onclick="flipGift(0)">
+                    <div class="gift-3d-inner" id="giftCard0">
+                        <div class="gift-front">
+                            <div class="gift-emoji">🎁</div>
+                            <div class="gift-label">ПОДАРОК №1</div>
+                            <div class="gift-hint">Кликни, чтобы открыть</div>
+                        </div>
+                        <div class="gift-back">
+                            <div class="gift-emoji" id="giftIcon0">🎉</div>
+                            <div class="gift-wish" id="giftWish0"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gift-3d-wrapper" onclick="flipGift(1)">
+                    <div class="gift-3d-inner" id="giftCard1">
+                        <div class="gift-front">
+                            <div class="gift-emoji">🎁</div>
+                            <div class="gift-label">ПОДАРОК №2</div>
+                            <div class="gift-hint">Кликни, чтобы открыть</div>
+                        </div>
+                        <div class="gift-back">
+                            <div class="gift-emoji" id="giftIcon1">🚀</div>
+                            <div class="gift-wish" id="giftWish1"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gift-3d-wrapper" onclick="flipGift(2)">
+                    <div class="gift-3d-inner" id="giftCard2">
+                        <div class="gift-front">
+                            <div class="gift-emoji">🎁</div>
+                            <div class="gift-label">ПОДАРОК №3</div>
+                            <div class="gift-hint">Кликни, чтобы открыть</div>
+                        </div>
+                        <div class="gift-back">
+                            <div class="gift-emoji" id="giftIcon2">💎</div>
+                            <div class="gift-wish" id="giftWish2"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ИГРОВОЙ ЦЕНТР: 4 МИНИ-ИГРЫ -->
+        <section class="card arcade-section">
+            <h2>🎮 НОВОГОДНИЙ ИГРОВОЙ ЦЕНТР (4 ИГРЫ)</h2>
+            <p class="small-text">Выбери любую игру из списка ниже и поставь свой рекорд!</p>
+
+            <div class="game-tabs">
+                <button class="tab-btn active" onclick="switchGame(1)">1. 🛷 Поймай подарки (Хард)</button>
+                <button class="tab-btn" onclick="switchGame(2)">2. 🎯 Снежный тир</button>
+                <button class="tab-btn" onclick="switchGame(3)">3. 🃏 Мемори (Найди пару)</button>
+                <button class="tab-btn" onclick="switchGame(4)">4. ⚡ Кликер-Шар</button>
+            </div>
+
+            <!-- ИГРА 1 -->
+            <div class="game-panel active" id="panelGame1">
+                <div class="game-hud">
+                    <div class="hud-box">Очки: <span id="g1Score">0</span></div>
+                    <div class="hud-box">Скорость: <span id="g1Level">1.0x</span></div>
+                    <div class="hud-box">Время: <span id="g1Time">30</span> с</div>
+                    <div class="hud-box">Рекорд: <span id="g1Best">0</span></div>
+                </div>
+                <p class="game-desc">Лови 🎁 (+10) и ⭐ (+25). Берегись быстрых льдинок 🧊 (-20)! Скорость растёт каждые 5 секунд!</p>
+                <div class="game-area" id="g1Area">
+                    <canvas id="game1Canvas" width="700" height="340"></canvas>
+                    <div class="game-overlay" id="g1Overlay">
+                        <div class="overlay-title" id="g1Title">ПОЙМАЙ ПОДАРКИ (ХАРД)</div>
+                        <div class="overlay-sub" id="g1Sub">Управляй мышкой или стрелками ← →. Уклоняйся от льда!</div>
+                        <button class="btn gold-btn" id="btnStartG1">▶ СТАРТ</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ИГРА 2 -->
+            <div class="game-panel" id="panelGame2">
+                <div class="game-hud">
+                    <div class="hud-box">Очки: <span id="g2Score">0</span></div>
+                    <div class="hud-box">Время: <span id="g2Time">25</span> с</div>
+                    <div class="hud-box">Рекорд: <span id="g2Best">0</span></div>
+                </div>
+                <p class="game-desc">Кликай по Гринчу 👹 (+15) и Золотым звёздам 🌟 (+30)! Не стреляй в Снеговика ⛄ (-20)!</p>
+                <div class="whack-grid" id="whackGrid">
+                    <div class="hole" onclick="hitHole(0)"><span id="hole0">❄️</span></div>
+                    <div class="hole" onclick="hitHole(1)"><span id="hole1">❄️</span></div>
+                    <div class="hole" onclick="hitHole(2)"><span id="hole2">❄️</span></div>
+                    <div class="hole" onclick="hitHole(3)"><span id="hole3">❄️</span></div>
+                    <div class="hole" onclick="hitHole(4)"><span id="hole4">❄️</span></div>
+                    <div class="hole" onclick="hitHole(5)"><span id="hole5">❄️</span></div>
+                    <div class="hole" onclick="hitHole(6)"><span id="hole6">❄️</span></div>
+                    <div class="hole" onclick="hitHole(7)"><span id="hole7">❄️</span></div>
+                    <div class="hole" onclick="hitHole(8)"><span id="hole8">❄️</span></div>
+                </div>
+                <button class="btn gold-btn" id="btnStartG2" style="margin-top: 15px;">▶ ЗАПУСТИТЬ ТИР</button>
+            </div>
+
+            <!-- ИГРА 3 -->
+            <div class="game-panel" id="panelGame3">
+                <div class="game-hud">
+                    <div class="hud-box">Найдено пар: <span id="g3Pairs">0</span> / 6</div>
+                    <div class="hud-box">Ходов: <span id="g3Moves">0</span></div>
+                </div>
+                <p class="game-desc">Открывай карточки и найди все 6 одинаковых новогодних пар за меньшее число ходов!</p>
+                <div class="memory-grid" id="memoryGrid"></div>
+                <button class="btn gold-btn" id="btnStartG3" style="margin-top: 15px;">🔄 ПЕРЕМЕШАТЬ КАРТЫ</button>
+            </div>
+
+            <!-- ИГРА 4 -->
+            <div class="game-panel" id="panelGame4">
+                <div class="game-hud">
+                    <div class="hud-box">Кликов: <span id="g4Clicks">0</span></div>
+                    <div class="hud-box">Время: <span id="g4Time">15</span> с</div>
+                    <div class="hud-box">Ранг: <span id="g4Rank">Новичок</span></div>
+                </div>
+                <p class="game-desc">Жми на волшебный шар как можно быстрее за 15 секунд, чтобы зарядить Новый год!</p>
+                <div class="clicker-box">
+                    <button class="magic-orb" id="magicOrb">🔮</button>
+                </div>
+                <button class="btn gold-btn" id="btnStartG4">▶ НАЧАТЬ ЗАБЕГ (15 СЕК)</button>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
